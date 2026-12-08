@@ -71,7 +71,7 @@ ofb = ["dep:ofb", "cocoon-tpm-tpm2-interface/ofb"]
 aes_gcm = ["dep:aes-gcm"]
 
 # Key wrap
-aes_kw = ["dep:aes-kw"]
+aes_kw = ["dep:aes-kw", "dep:aes09"]
 
 # RSA
 rsa = ["cocoon-tpm-tpm2-interface/rsa"]
@@ -133,5 +133,10 @@ ecb = { version = "0.1.2", optional = true, default-features = false }
 ofb = { version = "0.6.1", optional = true, default-features = false }
 aes-gcm = { version = "0.10.3", optional = true, default-features = false, features = ["aes"] }
 aes-kw = { version = "0.3.1", optional = true, default-features = false }
+# Temporary: aes-kw's `aes ^0.9` requirement would resolve to 0.9.4,
+# which requires rustc 1.89 while the toolchain is pinned to 1.88. Pin
+# the transitive aes dependency via this (otherwise unused) direct
+# dependency until the toolchain is bumped; then remove it again.
+aes09 = { package = "aes", version = "=0.9.1", optional = true, default-features = false }
 
 generic-array = "1.2.0"
