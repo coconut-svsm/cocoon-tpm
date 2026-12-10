@@ -10,12 +10,16 @@ compile_error!("Features \"boringssl\" and \"openssl\" are mutually exclusive");
 use cocoon_tpm_tpm2_interface as tpm2_interface;
 use cocoon_tpm_utils_common as utils_common;
 
+#[cfg(feature = "aes_gcm")]
+pub mod aead;
 #[cfg(feature = "ecc")]
 pub mod ecc;
 mod error;
 pub mod hash;
 mod io_slices;
 pub mod kdf;
+#[cfg(feature = "aes_kw")]
+pub mod keywrap;
 pub mod rng;
 #[cfg(feature = "rsa")]
 pub mod rsa;
